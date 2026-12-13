@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDIY-Tech | Low Cost Embedded Engineering</title>
+<title>PDIY-Tech | Embedded Engineering Teams</title>
 <link rel="canonical" href="https://pdiytech.com/">
-<meta name="description" content="Full-stack embedded product development: firmware, PCB design, mechanical enclosure engineering and on-device GUI with LVGL and TouchGFX. From idea to production with a single team.">
+<meta name="description" content="Embedded engineering teams for firmware, software and hardware development, from R&amp;D prototype to production.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pdiytech.com/">
-<meta property="og:title" content="PDIY-Tech | Embedded device development teams">
-<meta property="og:description" content="Full-stack embedded product development: firmware, PCB design, mechanical enclosure engineering and on-device GUI with LVGL and TouchGFX.">
+<meta property="og:title" content="PDIY-Tech | Embedded Engineering Teams">
+<meta property="og:description" content="Embedded engineering teams for firmware, software and hardware development, from R&amp;D prototype to production.">
 <meta property="og:image" content="https://pdiytech.com/assets/img/landing/hero-bench.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"http://schema.org","@type":"WebSite","name":"PDIY-Tech","url":"https://pdiytech.com"}</script>
@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-  /* Apply the stored theme before first paint so the page never flashes the wrong palette. */
+  /* Light is the default (set on <html>); apply a stored choice before first paint so the page never flashes the wrong palette. */
   try {
     var t = localStorage.getItem('pdiy-theme');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 </script>
 <style>
@@ -45,18 +45,6 @@
     --on-accent:oklch(0.18 0.05 148); --ok:oklch(0.50 0.13 160); --accent-ink:oklch(0.50 0.15 148); --danger:oklch(0.5 0.19 27);
     --field:oklch(0.975 0.008 232);
     color-scheme: light;
-  }
-  @media (prefers-color-scheme: light) {
-    html:not([data-theme="dark"]) {
-      --bg:oklch(0.985 0.006 230); --bg-blur:oklch(0.985 0.006 230 / 0.85);
-      --band:oklch(0.955 0.014 232); --surface:oklch(1 0 0); --surface-2:oklch(0.995 0.004 230); --surface-hi:oklch(0.972 0.012 232);
-      --ink:oklch(0.22 0.03 250); --text:oklch(0.4 0.018 245); --muted:oklch(0.5 0.016 245);
-      --line:oklch(0.9 0.012 235); --line-strong:oklch(0.82 0.016 235); --grid:oklch(0.94 0.01 235);
-      --accent:oklch(0.70 0.20 148); --accent-hi:oklch(0.62 0.19 148); --accent-2:oklch(0.58 0.13 235);
-      --on-accent:oklch(0.18 0.05 148); --ok:oklch(0.50 0.13 160); --accent-ink:oklch(0.50 0.15 148); --danger:oklch(0.5 0.19 27);
-      --field:oklch(0.975 0.008 232);
-      color-scheme: light;
-    }
   }
 
   * { box-sizing: border-box; }
@@ -117,11 +105,6 @@
   html[data-theme="light"] .theme-knob { transform: translateX(0); }
   html[data-theme="light"] .theme-knob .icon-moon { display: none; }
   html[data-theme="light"] .theme-knob .icon-sun { display: block; }
-  @media (prefers-color-scheme: light) {
-    html:not([data-theme="dark"]) .theme-knob { transform: translateX(0); }
-    html:not([data-theme="dark"]) .theme-knob .icon-moon { display: none; }
-    html:not([data-theme="dark"]) .theme-knob .icon-sun { display: block; }
-  }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 15px; white-space: nowrap; }
   .btn-accent { background: var(--accent); color: var(--on-accent); font-weight: 600; }
@@ -169,12 +152,11 @@
   }
   .hero-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px), 1fr));
-    gap: clamp(36px,6vw,56px); align-items: center;
+    gap: clamp(24px,3vw,32px); align-items: start;
   }
   .eyebrow { font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); }
   .hero h1 { margin: 0 0 22px; font-size: clamp(38px,5.2vw,62px); line-height: 1.03; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
-  .hero .eyebrow { margin-bottom: 22px; }
-  .hero-lead { margin: 0 0 34px; max-width: 520px; font-size: 18px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+  .hero-lead { margin: 0 0 34px; font-size: 18px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
   .proof-card { border: 1px solid var(--line); background: var(--surface-2); border-radius: 6px; overflow: hidden; }
@@ -355,7 +337,7 @@
       <img src="assets/img/landing/pdiytech-logo.png" alt="" width="40" height="40">
       <div class="brand-text">
         <span class="brand-name">PDIY-Tech</span>
-        <span class="brand-tag">IoT solutions and edge devices</span>
+        <span class="brand-tag">embedded engineering</span>
       </div>
     </div>
 
@@ -366,7 +348,7 @@
     </nav>
 
     <div class="header-actions">
-      <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="true" aria-label="Toggle colour theme">
+      <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle colour theme">
         <span class="theme-track">
           <span class="theme-knob">
             <svg class="icon-moon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7 7 0 0 0 10.2 10.2z"></path></svg>
@@ -394,9 +376,8 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Low cost embedded engineering</div>
-      <h1>Embedded product development team.</h1>
-      <p class="hero-lead">We are full-stack embedded product development engineering: Firmware, software, PCB design, mechanical/enclosure and GUI, HMI built with LVGL, TouchGFX. We are shipping the idea to production with a single team and low cost.</p>
+      <h1>Embedded Engineering Teams.</h1>
+      <p class="hero-lead">We are an embedded engineering team specializing in firmware, software and hardware development, taking your R&amp;D prototype to a production product from our Labs.</p>
       <div class="hero-cta">
         <a href="#contact" class="btn btn-accent btn-hero">Book a technical call</a>
         <a href="#work" class="btn btn-outline btn-hero">Portfolio</a>
@@ -482,40 +463,34 @@
     <div class="sec-head">
       <div>
         <span class="eyebrow">Services</span>
-        <h2>Single team for multiple solutions</h2>
+        <h2>We specialize in these fields</h2>
       </div>
     </div>
 
     <div class="cards">
       <div class="card">
         <div class="card-num">/ 01</div>
-        <h3>Firmware</h3>
-        <p>Embedded for any MCU, wireless SoC. Low-level using C/C++ and high performance with lightweight memory usage.</p>
+        <h3>Firmware &amp; Software</h3>
+        <p>Develop reliable firmware and software for MCUs and SoCs, written in C/C++ for the best optimization and performance. Extensive experience with STM32, nRF, ESP32, EFR32 and more, plus wireless technologies such as Wi-Fi, BLE and Z-Wave.</p>
         <div class="card-tags">Bare-metal · RTOS · Drivers · OTA · Secure Boot</div>
       </div>
       <div class="card">
         <div class="card-num">/ 02</div>
         <h3>Hardware &amp; PCB</h3>
-        <p>PCB layout and schematic capture has multiple layer, DFM andbn EMC/EMI certificate for consumer, industrial and IoT products.</p>
-        <div class="card-tags">Schematic · Layout · DFM · EMC/EMI</div>
+        <p>Schematic design and multi-layer PCB layout in Altium, KiCad and EasyEDA. Designs are ready for manufacturing and assembly at JLCPCB and similar fabs, and ready for EMC/EMI certification, for consumer, industrial and IoT products.</p>
+        <div class="card-tags">Altium · KiCad · EasyEDA · JLCPCB · DFM · EMC/EMI</div>
       </div>
       <div class="card">
         <div class="card-num">/ 03</div>
         <h3>Embedded GUI &amp; HMI</h3>
-        <p>The UI build with LVGL, TouchGFX with smooth rendering, less CPU usage. Modem UI with dynamic layout, multiple language and font style support.</p>
-        <div class="card-tags">LVGL · TouchGFX · GUIx</div>
+        <p>Expert in TouchGFX development, also building UIs with LVGL. Experience with multi-language projects and text scaling, and with dynamic layouts. Optimized for flash and RAM usage, with reduced render flickering and a smooth 60 Hz refresh rate.</p>
+        <div class="card-tags">TouchGFX · LVGL · GUIx · 60 Hz</div>
       </div>
       <div class="card">
         <div class="card-num">/ 04</div>
-        <h3>Software</h3>
-        <p>The software can work on cross platform: Android, iOS, Windows, Linux and webapp. And easy to sync and work with our device firmware that has optimize the communication protocol.</p>
-        <div class="card-tags">Android · iOS · Windows · Linux · WebApp · IoT cloud</div>
-      </div>
-      <div class="card">
-        <div class="card-num">/ 05</div>
-        <h3>Production support</h3>
-        <p>Automation test software(ATS), JIG test and flashing scripts that can integrated with existed system.</p>
-        <div class="card-tags">ATS · JIG · Programming · Self-Test</div>
+        <h3>Production Test &amp; Flashing</h3>
+        <p>Test automation for your production line: ATS software, test jigs, and firmware flashing scripts using J-Link or any debugger probe. Built to integrate with your existing systems and tools, so every unit is programmed and tested consistently.</p>
+        <div class="card-tags">ATS · Test jigs · J-Link · Flashing · Self-test</div>
       </div>
     </div>
   </div>
@@ -604,7 +579,7 @@
 <section class="section section-band" id="work">
   <div class="wrap">
     <span class="eyebrow" style="display:block;margin-bottom:14px">Portfolio</span>
-    <h2 class="sec-title">Discover why customers choose PDIY-Tech</h2>
+    <h2 class="sec-title">Shipped projects</h2>
     <div class="work-grid">
       <div class="work-card">
         <img src="assets/img/landing/case-air.png" alt="AirGradient air-quality monitor on a desk showing CO2, PM2.5 and temperature" width="380" height="200" style="object-position:center 40%">
@@ -754,10 +729,10 @@
       <img class="portrait" src="assets/img/landing/phat-nguyen.jpg" alt="Phat Nguyen" width="180" height="180">
       <div class="contact-name">Phat Nguyen</div>
       <div class="contact-role">Founder, PDIY-Tech</div>
-      <p>We have worked with embedded device and GUI daily with ESP32, nRF52-53-91, STM32, LVGL and TouchGFX.</p>
+      <p>We work daily on embedded devices and GUIs with ESP32, nRF52/53/91, STM32, LVGL and TouchGFX.</p>
       <div class="contact-links">
         <a href="https://www.linkedin.com/in/phatnt/" target="_blank" rel="noopener">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg>Connect me on LinkedIn</a>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg>Connect with me on LinkedIn</a>
       </div>
     </div>
 
@@ -767,7 +742,7 @@
       <p>Choose a time in my calendar and we'll talk through your product.</p>
       <p class="booking-note">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
-        <span>Make sure select your timezone before picking a slot.</span>
+        <span>Make sure to select your timezone before picking a slot.</span>
       </p>
       <a class="btn btn-accent booking-cta"
          href="https://bookings.cloud.microsoft/book/bookingmeeting@pdiytech.com/?ismsaljsauthenabled"
@@ -809,11 +784,8 @@
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme-toggle');
 
-  function systemIsLight() {
-    return typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: light)').matches;
-  }
   function effectiveTheme() {
-    return root.getAttribute('data-theme') || (systemIsLight() ? 'light' : 'dark');
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
   function syncThemeSwitch() {
     // The knob position and icon are driven by CSS; only the a11y state needs JS.
@@ -825,11 +797,6 @@
     try { localStorage.setItem('pdiy-theme', next); } catch (e) {}
     syncThemeSwitch();
   });
-  if (typeof matchMedia === 'function') {
-    matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () {
-      if (!root.hasAttribute('data-theme')) syncThemeSwitch();
-    });
-  }
   syncThemeSwitch();
 
   /* ---------- mobile menu ---------- */
