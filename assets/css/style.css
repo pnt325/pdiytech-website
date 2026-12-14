@@ -171,7 +171,7 @@ html[data-theme="light"] .theme-knob .icon-sun { display: block; }
 .clients .fade-l, .clients .fade-r { width: 36px; }
 .clients .fade-l { background: linear-gradient(90deg, var(--band), transparent); }
 .clients .fade-r { background: linear-gradient(270deg, var(--band), transparent); }
-.client-link { flex-shrink: 0; font-size: 14px; color: var(--text); white-space: nowrap; padding: 6px 0; border-bottom: 1px solid transparent; }
+.client-link { flex-shrink: 0; font-size: 16px; font-weight: 600; color: var(--text); white-space: nowrap; padding: 6px 0; border-bottom: 1px solid transparent; }
 .client-link:hover { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
 .sep { flex-shrink: 0; color: var(--muted); font-size: 14px; }
 
